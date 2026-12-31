@@ -1,13 +1,10 @@
-from src.schema import get_full_schema
-from src.sqlgen import generate_sql
-from src.safety import validate, run_sql
-
-
-# Get database schema
-schema = get_full_schema()
+from src.agent import answer_question
+from src.memory import rewrite_question
 
 print("AI Data Analyst Agent Started!")
 print("Type 'quit' to exit.")
+
+history = []
 
 while True:
 
@@ -16,30 +13,42 @@ while True:
     if question.lower() == "quit":
         break
 
-    # Generate SQL using AI
-    sql = generate_sql(question, schema)
+    # Process question using the agent
+    # Rewrite the question using previous conversation history
+    standalone_question = rewrite_question(history, question)
 
-    print("\nGenerated SQL:")
-    print(sql)
+    print("\nUnderstanding your question:", standalone_question)
+    
+    print("\nProcessing your question...")
 
-    # Validate SQL
-    is_safe, result = validate(sql)
+# Process the rewritten question
+    result = answer_question(standalone_question)
 
-    if not is_safe:
-        print("\nSECURITY ALERT:", result)
-        continue
+    if result.get("clarification"):
+        print("\nAI needs clarification:")
+        print(result["clarification"])
 
-    # Execute SQL using read-only connection
-    output = run_sql(result)
+    elif result["success"]:
+        history.append((standalone_question, result["sql"]))
 
-    if output["ok"]:
+        history.append((standalone_question, result["sql"]))
 
-        print("\nQuery Results:")
-        print("Columns:", output["columns"])
+# Keep only the last 5 conversations
+        history = history[-5:]
+        print("\nSQL:", result["sql"])
+        print("Columns:", result["columns"])
+        print("Results:", result["rows"])
+        print("\nExplanation:")
+        print(result.get("explanation", "No explanation available."))
 
-        for row in output["rows"]:
-            print(row)
+        chart = result.get("chart")
+
+        if chart is not None:
+            print("\nDisplaying chart...")
+            chart.show()
+        else:
+            print("\nNo suitable chart available for this result.")
 
     else:
-
-        print("\nDatabase Error:", output["error"])
+        print("Query failed.")
+        print(result["attempts"])

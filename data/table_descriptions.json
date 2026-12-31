@@ -1,0 +1,13 @@
+{
+    "Artist": "Stores music artist information, including artist names.",
+    "Album": "Stores music album information and links albums to artists.",
+    "Track": "Stores individual songs, including track names, duration, price, and album information.",
+    "Genre": "Stores music genres such as Rock, Jazz, and Pop.",
+    "MediaType": "Stores media formats such as MPEG audio and AAC audio.",
+    "Playlist": "Stores playlist names created for organizing music tracks.",
+    "PlaylistTrack": "Connects playlists with the tracks included in each playlist.",
+    "Customer": "Stores customer details such as first name, last name, email, city, country, and support representative.",
+    "Employee": "Stores employee information, including names, job titles, and reporting relationships.",
+    "Invoice": "Stores customer invoices, invoice dates, billing addresses, and total purchase amounts.",
+    "InvoiceLine": "Stores individual items purchased in each invoice, including track, quantity, and unit price."
+}

@@ -1,0 +1,17 @@
+{
+    "revenue": "Sum of InvoiceLine.UnitPrice multiplied by InvoiceLine.Quantity.",
+    
+    "top customer": "Customer with the highest total Invoice.Total.",
+    
+    "best-selling track": "Track with the highest total InvoiceLine.Quantity.",
+    
+    "active customer": "A customer who has made at least one purchase.",
+    
+    "total sales": "Sum of Invoice.Total across all invoices.",
+    
+    "average order value": "Average of Invoice.Total across all invoices.",
+    
+    "year": "Use strftime('%Y', Invoice.InvoiceDate) in SQLite.",
+    
+    "sales performance": "An ambiguous business term. Ask the user whether they want total revenue, number of orders, average order value, or sales trends over time."
+}
